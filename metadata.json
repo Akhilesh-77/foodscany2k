@@ -1,0 +1,6 @@
+{
+  "name": "FOODSCAN Y2K — What's Inside Your Snack?",
+  "description": "A Y2K-inspired futuristic Gen-Z Progressive Web App for scanning snacks, decoding ingredients, battling nutrition facts, finding better picks, and analyzing shopping receipts.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
