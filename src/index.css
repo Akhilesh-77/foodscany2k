@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
@@ -13,10 +12,6 @@
     scroll-behavior: smooth;
   }
 
-  html.large-text {
-    font-size: 18px;
-  }
-
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
     text-wrap: balance;
@@ -28,156 +23,248 @@
   }
 }
 
-/* Y2K 2026 signature chrome & gloss styling */
-.y2k-chrome-heading {
-  background: linear-gradient(115deg, #2E1065 0%, #6D28D9 42%, #9333EA 64%, #0284C7 100%);
+/* Y2K Digital Food Lab Bright Holographic Desktop Canvas */
+.lab-desktop-bg {
+  background-color: #EEF2FF;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(232, 197, 255, 0.72) 0%, transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(165, 226, 255, 0.78) 0%, transparent 44%),
+    radial-gradient(circle at 74% 86%, rgba(255, 198, 232, 0.68) 0%, transparent 45%),
+    radial-gradient(circle at 22% 84%, rgba(209, 233, 255, 0.72) 0%, transparent 42%),
+    radial-gradient(rgba(124, 58, 237, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Chrome-Effect Typography with high-contrast legibility */
+.lab-chrome-title {
+  background: linear-gradient(
+    180deg,
+    #3B0764 0%,
+    #6D28D9 36%,
+    #A855F7 54%,
+    #0284C7 82%,
+    #1E1B4B 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85));
 }
 
-.dark .y2k-chrome-heading {
-  background: linear-gradient(115deg, #F5F3FF 0%, #DDD6FE 38%, #F9A8D4 68%, #7DD3FC 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Translucent Y2K Frosted Acrylic OS Window */
+.lab-window {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(246, 244, 255, 0.90) 58%,
+    rgba(240, 249, 255, 0.92) 100%
+  );
+  backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 20px 44px -18px rgba(76, 29, 149, 0.25),
+    0 4px 14px -4px rgba(56, 189, 248, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(148, 163, 184, 0.35);
 }
 
-.y2k-gloss-btn {
+/* Brushed Metallic Silver Title Bar */
+.lab-titlebar {
+  background: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    #EDF1FB 42%,
+    #D9E0F2 52%,
+    #EAEFF9 100%
+  );
+  border-bottom: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Glossy Aqua/Y2K Translucent Plastic Panel */
+.lab-acrylic-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(244, 247, 255, 0.78) 100%
+  );
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 10px 26px -12px rgba(76, 29, 149, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(165, 180, 212, 0.35);
+}
+
+/* UNIQUE Y2K BUTTON SYSTEM */
+
+/* 1. Glossy Pill-Shaped Gel Control */
+.y2k-gel-pill {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #8B5CF6 0%, #6D28D9 52%, #5B21B6 100%);
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 6px 18px -6px rgba(109, 40, 217, 0.45);
-  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease, filter 160ms ease;
+    0 6px 16px -6px rgba(109, 40, 217, 0.42),
+    inset 0 2px 3px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 6px rgba(46, 16, 101, 0.22);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease, box-shadow 150ms ease;
 }
 
-.y2k-gloss-btn::after {
+.y2k-gel-pill::before {
   content: '';
   position: absolute;
-  inset: 1px 2px auto 2px;
+  left: 8%;
+  right: 8%;
+  top: 2px;
   height: 44%;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.05) 100%);
   pointer-events: none;
 }
 
-.y2k-gloss-btn:hover {
-  filter: brightness(1.06);
+.y2k-gel-pill:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.y2k-gel-pill:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.y2k-gel-purple {
+  background: linear-gradient(180deg, #A78BFA 0%, #7C3AED 50%, #5B21B6 100%);
+  color: #FFFFFF;
+}
+
+.y2k-gel-pink {
+  background: linear-gradient(180deg, #F9A8D4 0%, #EC4899 50%, #BE185D 100%);
+  color: #FFFFFF;
+}
+
+.y2k-gel-ice {
+  background: linear-gradient(180deg, #7DD3FC 0%, #0284C7 52%, #0369A1 100%);
+  color: #FFFFFF;
+}
+
+.y2k-gel-silver {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E7ECF8 52%, #CBD5E8 100%);
+  color: #1E1B4B;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 10px 24px -6px rgba(109, 40, 217, 0.55);
+    0 5px 12px -5px rgba(30, 27, 75, 0.2),
+    inset 0 2px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(100, 116, 139, 0.22);
 }
 
-.y2k-gloss-btn:active {
-  transform: scale(0.98);
-}
-
-.y2k-silver-btn {
+/* 2. Metallic Circular Orb Button */
+.y2k-chrome-orb {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #FFFFFF 0%, #EEF1FA 55%, #E0E5F5 100%);
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 24%, #FFFFFF 0%, #E6ECF8 46%, #BCC7DF 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 2px 6px rgba(15, 23, 42, 0.06);
-  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease;
+    0 4px 10px -3px rgba(30, 27, 75, 0.26),
+    inset 0 1px 2px rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(148, 163, 184, 0.45);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease;
 }
 
-.dark .y2k-silver-btn {
-  background: linear-gradient(180deg, #272242 0%, #1C1832 100%);
+.y2k-chrome-orb:hover:not(:disabled) {
+  transform: scale(1.06);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 2px 8px rgba(0, 0, 0, 0.35);
+    0 6px 14px -3px rgba(109, 40, 217, 0.34),
+    inset 0 1px 2px rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(124, 58, 237, 0.45);
 }
 
-.y2k-silver-btn:active {
-  transform: scale(0.98);
+.y2k-chrome-orb:active:not(:disabled) {
+  transform: scale(0.95);
 }
 
-.y2k-surface {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(203, 213, 225, 0.72);
+/* 3. Vinyl Sticker Action Tile */
+.y2k-sticker-tile {
+  position: relative;
+  background: #FFFFFF;
+  border: 2.5px solid #FFFFFF;
+  box-shadow:
+    0 8px 18px -6px rgba(76, 29, 149, 0.26),
+    0 0 0 1px rgba(148, 163, 184, 0.38);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
 }
 
-.dark .y2k-surface {
-  background: rgba(23, 20, 41, 0.84);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(148, 163, 184, 0.18);
+.y2k-sticker-tile:hover {
+  transform: translateY(-2px) rotate(-1.5deg) scale(1.04);
+  box-shadow:
+    0 12px 24px -6px rgba(236, 72, 153, 0.34),
+    0 0 0 1.5px rgba(124, 58, 237, 0.5);
 }
 
-.y2k-mesh-bg {
-  background-color: #F6F5FC;
-  background-image:
-    radial-gradient(at 8% 4%, rgba(221, 212, 255, 0.55) 0px, transparent 42%),
-    radial-gradient(at 92% 8%, rgba(219, 234, 254, 0.65) 0px, transparent 40%),
-    radial-gradient(at 80% 92%, rgba(252, 231, 243, 0.5) 0px, transparent 42%);
+/* Pixel Grip Pattern for Retro Window Bars */
+.pixel-grip {
+  background-image: radial-gradient(rgba(100, 116, 139, 0.45) 1px, transparent 1px);
+  background-size: 4px 4px;
 }
 
-.dark .y2k-mesh-bg {
-  background-color: #0D0B18;
-  background-image:
-    radial-gradient(at 10% 4%, rgba(109, 40, 217, 0.2) 0px, transparent 44%),
-    radial-gradient(at 92% 10%, rgba(56, 189, 248, 0.14) 0px, transparent 40%),
-    radial-gradient(at 78% 92%, rgba(236, 72, 153, 0.12) 0px, transparent 44%);
-}
-
-/* Scanner laser animation */
-@keyframes scanBeam {
+/* Animations */
+@keyframes labScanBeam {
   0%, 100% {
     transform: translateY(0%);
-    opacity: 0.92;
   }
   50% {
-    transform: translateY(210px);
-    opacity: 1;
+    transform: translateY(190px);
   }
 }
 
-.animate-scan-beam {
-  animation: scanBeam 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+.animate-lab-beam {
+  animation: labScanBeam 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
-@keyframes floatGentle {
+@keyframes eqPulse {
   0%, 100% {
-    transform: translateY(0px);
+    transform: scaleY(0.32);
   }
   50% {
-    transform: translateY(-6px);
+    transform: scaleY(1);
   }
 }
 
-.animate-float-gentle {
-  animation: floatGentle 4s ease-in-out infinite;
+.animate-eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse 520ms ease-in-out infinite;
 }
 
-/* Accessibility overrides */
-html.high-contrast .y2k-surface {
+@keyframes floatSticker {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+.animate-float-sticker {
+  animation: floatSticker 4.2s ease-in-out infinite;
+}
+
+/* High contrast & Reduced motion accessibility */
+html.high-contrast .lab-window,
+html.high-contrast .lab-acrylic-panel {
   background: #FFFFFF;
-  border-color: #334155;
+  border: 2px solid #1E1B4B;
 }
 
-html.dark.high-contrast .y2k-surface {
-  background: #0F172A;
-  border-color: #CBD5E1;
-}
-
-html.high-contrast .y2k-chrome-heading {
+html.high-contrast .lab-chrome-title {
   background: none;
   color: #1E1B4B;
   -webkit-text-fill-color: #1E1B4B;
-}
-
-html.dark.high-contrast .y2k-chrome-heading {
-  background: none;
-  color: #FFFFFF;
-  -webkit-text-fill-color: #FFFFFF;
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-scan-beam,
-  .animate-float-gentle {
+  .animate-lab-beam,
+  .animate-eq-bar,
+  .animate-float-sticker {
     animation: none !important;
   }
 }
@@ -188,8 +275,4 @@ html.reduce-motion *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
-}
-
-.pb-safe {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
